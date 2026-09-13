@@ -13,6 +13,7 @@ Amazon Braket で実行するプロジェクト。AWS リソースは Terraform 
 | ページ | 内容 |
 |---|---|
 | [図で追うShorのアルゴリズム — 15 = 3 × 5](Shor-Algorithm-Visual-Walkthrough) | 入力選択、量子状態、周期4、逆QFTのピーク、連分数とgcdによる因数復元を実測図で解説 |
+| [LocalEmulator で実機の手前まで — 3 機の互換性と校正ノイズ](Local-Emulator-Compatibility-Report) | 校正スナップショット、verbatim 検証行列、ノイズモデル、Bell / GHZ の劣化、深さ予算の実測。AWS リソース不要の範囲で何が分かるか |
 | [デバイス比較 — なぜ 3 機で回すのか](Device-Comparison) | IQM Garnet / IQM Emerald / AQT IBEX Q1 の差分、各機を回す意義、比較設計、月あたりのコスト構成 |
 | [実行フローと費用ガードレール](Execution-Workflow-and-Cost-Guardrails) | ローカル参照回路の教育用可視化、LocalEmulator、SV1 / DM1のインフラ依存、Spending Limitの設計 |
 

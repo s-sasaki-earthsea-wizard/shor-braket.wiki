@@ -184,7 +184,7 @@ $$
 
 ## 7. 再現方法と成果物
 
-リポジトリの`feature/docker-local-simulator`ブランチで次を実行する。
+リポジトリの`main`ブランチ（PR #9 で取り込み済み）で次を実行する。
 
 ```bash
 make setup

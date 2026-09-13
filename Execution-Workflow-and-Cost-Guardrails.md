@@ -77,6 +77,27 @@ N=15, a=7, t=8の理想分布は、countが`0, 64, 128, 192`、workが`1, 4, 7, 
 16状態だけに各1/16で乗る。ローカル参照実装はshots=0の解析結果をこの分布と比較してから、
 指定shotsのサンプリングを行う。
 
+## 教育用の可視化
+
+`make sim`は`result.json`と同じrunディレクトリへ、Matplotlibで次の教材も生成する。
+
+1. 古典前処理からgcdによる因数復元までの全体フロー
+2. count/work register、Hadamard、モジュラー累乗、逆QFT、測定の回路図
+3. $7^x \bmod 15$が`1 → 7 → 4 → 13 → 1`と周期4で巡回する図
+4. Hadamard後、モジュラー累乗後、逆QFT後のcount/work同時確率ヒートマップ
+5. 理想ピークと有限shotsの標本頻度の比較
+6. `64/256 = 1/4`から位数4を復元し、$\gcd(4\pm1,15)$から3と5を得る分岐図
+
+各図はSVGとPNGの両方で作る。`walkthrough.html`はブラウザで上から順に読める教材、
+`walkthrough.md`はGitHubや文書へ転用する版である。周期、測定値、shots、TVD、費用、因数は
+図にハードコードせず、そのrunのレポートから生成する。
+
+N=6の縮退ケースも同じ生成器を通る。位数2を得たあと、
+$5^{2/2}\equiv-1\pmod 6$のためgcd段階を棄却する流れを赤色で表示し、
+因数分解成功として見せない。
+
+実装: [`a8d990d`](https://github.com/s-sasaki-earthsea-wizard/shor-braket/commit/a8d990dd0d39eb296d8e868caaffc5372f3ed50d)
+
 ## 関連issue
 
 - [#3 Phase 3: S3・Budgets・Spending Limit](https://github.com/s-sasaki-earthsea-wizard/shor-braket/issues/3)

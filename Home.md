@@ -13,7 +13,7 @@ Amazon Braket で実行するプロジェクト。AWS リソースは Terraform 
 | ページ | 内容 |
 |---|---|
 | [デバイス比較 — なぜ 3 機で回すのか](Device-Comparison) | IQM Garnet / IQM Emerald / AQT IBEX Q1 の差分、各機を回す意義、比較設計、月あたりのコスト構成 |
-| [実行フローと費用ガードレール](Execution-Workflow-and-Cost-Guardrails) | ローカル参照回路、LocalEmulator、SV1 / DM1のインフラ依存、Spending Limitの設計 |
+| [実行フローと費用ガードレール](Execution-Workflow-and-Cost-Guardrails) | ローカル参照回路の教育用可視化、LocalEmulator、SV1 / DM1のインフラ依存、Spending Limitの設計 |
 
 ## リポジトリ側のドキュメント
 

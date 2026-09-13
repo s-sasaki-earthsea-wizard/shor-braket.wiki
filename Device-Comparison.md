@@ -1,12 +1,15 @@
 # デバイス比較 — なぜ 3 機で回すのか
 
 > **対象**: Phase 5（実機 QPU 実行）の設計記録。Phase 1–2（ローカル）が通るまで着手しない。
-> **価格・ラインナップ**: 2026-09-13 に価格ページで再確認（2026-09-07 の `search-devices` 実測から変動なし）。
+> **価格・ラインナップ**: 2026-09-14 に価格ページで再確認（2026-09-07 の `search-devices` 実測から変動なし）。
 > Braket のデバイスは頻繁に入れ替わる（IonQ Aria 系、Rigetti Ankaa 系、Amazon TN1 は RETIRED 済み）。**投入前に必ず再取得すること。**
 > **無料枠は使えない**（アカウント作成から 12 か月超）。SV1 も従量課金で数える。
 
 **結論**: eu-north-1 の 3 機 — **IQM Garnet（基準機）/ IQM Emerald（世代比較）/ AQT IBEX Q1（物理系比較）** — で回す。
 1 機だけでは、結果が悪かったときに「回路が悪いのか、機械が悪いのか、配線が悪いのか」を切り分けられない。
+
+この3機をIAMとクライアントの固定候補とし、Braket Spending Limitも3機だけに作る。
+費用防御とLocalEmulatorを含む実行順序は[実行フローと費用ガードレール](Execution-Workflow-and-Cost-Guardrails)に分離した。
 
 ---
 
@@ -145,7 +148,7 @@ Cepheus（us-west-1）や Forte（us-east-1）を足すと Terraform の管理�
 
 **主指標を (1) の同時分布、(2) を副実験に回す**のが妥当。
 `docs/02-architecture.md` §2.5 と `docs/03-execution-gate.md` のアサーション A1 は
-「カウントレジスタの分布」としか書いていないため、**この点は要書き換え**（未決事項に記載）。
+2026-09-14に同時分布へ改訂し、ローカル参照実装も同じ指標で検証する。
 
 なお N = 15 でも「因数が出た」は成功条件にならない。連分数展開の保証窓 $|\varphi - s/r| < 1/(2r^2)$ は t に依存せず、
 一様乱数でも 1 ショットあたり約 12% で 3 × 5 が得られる（ADR-0001）。
@@ -182,7 +185,9 @@ Cepheus（us-west-1）や Forte（us-east-1）を足すと Terraform の管理�
 
 ## 9. 未決事項
 
-- [ ] `docs/02-architecture.md` §2.5 と `docs/03-execution-gate.md` A1 を「同時分布」ベースに書き換える（§6）
+- [x] ~~`docs/02-architecture.md` §2.5 と `docs/03-execution-gate.md` A1~~ → 同時分布へ改訂
+- [x] ~~費用のハードストップ~~ → 3機にSpending Limitを作り、初期値0 USD、Terraform設定合計の上限300 USD
+- [x] ~~実機前のエミュレーター~~ → 対象機の校正値を使うLocalEmulatorを必須化
 - [ ] 反復 QPE を実装するか、通常 QPE のみにするか（実装すれば Garnet / Emerald の比較軸が 1 本増える）
 - [ ] ノイズあり検証に DM1 を挟むか
 - [ ] TVD / Hellinger の合否閾値（実機はノイズがあるため単純な閾値化が難しい）

@@ -38,7 +38,7 @@ $N$ と底 $a$ を定数として可逆モジュラー乗算回路を構成す�
 
 | 年 | 事例 | Braket の実行先 | 対象 | 到達点 | 制約 / 判定 |
 |---:|---|---|---|---|---|
-| 2020 | Qiita の IonQ 実機実験 | IonQ QPU | $U_{f^{-1}}|1\rangle=|13\rangle$ | 逆モジュラー乗算の 4-qubit 部分回路 | 100 shots 中、期待する `1011` が 73 回。QPE、位数復元、因数復元は未実施 |
+| 2020 | Qiita の IonQ 実機実験 | IonQ QPU | $U_{f^{-1}}: 1\to13$ | 逆モジュラー乗算の 4-qubit 部分回路 | 100 shots 中、期待する `1011` が 73 回。QPE、位数復元、因数復元は未実施 |
 | 2022 | Moguel らの査読論文 | Rigetti Aspen-8 / IonQ QPU、3 simulator | Shor 回路 | 論文上は同じ回路を各バックエンドで実行 | mid-circuit measurement / reset を外しており、「一定の場合のみ動作」。バックエンド別ヒストグラムや成功率はない |
 | 2024 | QInterpreter 論文 | simulator | $N=15,21,35$ | compiled Shor の複数 SDK 比較 | Braket SDK を含むが、実 QPU では試していない |
 | 2025–2026 | Bagourd らの実行可能性評価（arXiv preprint） | Braket simulator / QPU transpilation | $N=15,21,35$ | simulator は成功 | 利用可能な Braket QPU への transpile は失敗。QPU 実行には到達せず |
@@ -207,5 +207,5 @@ Braket QPU で end-to-end に実行し、raw counts と後処理を伴って因�
 - [Rigetti Ankaa-3 で $N=35$ の encoded order-finding を行った記録](https://qiita.com/kaminuma/items/acdcb47a11672d99d7d6)
 - [Sanchez-Ledesma et al., “Unleashing quantum algorithms with QInterpreter”](https://pmc.ncbi.nlm.nih.gov/articles/PMC11623003/)
 - [SchrodInteq: Shor's algorithm using Amazon Braket](https://schrodinteq.github.io/awsbraketshor/)
-- [Morales et al., “Practical Challenges in Executing Shor’s Algorithm on Existing Quantum Platforms”](https://arxiv.org/abs/2512.15330)
+- [Bagourd et al., “Practical Challenges in Executing Shor’s Algorithm on Existing Quantum Platforms”](https://arxiv.org/abs/2512.15330)
 - [Amazon Braket Developer Guide: When to use Amazon Braket Hybrid Jobs](https://docs.aws.amazon.com/braket/latest/developerguide/hybrid.html)

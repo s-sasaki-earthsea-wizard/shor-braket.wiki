@@ -19,6 +19,7 @@ Amazon Braket で実行するプロジェクト。AWS リソースは Terraform 
 | [反復 QPE と TVD の床 — 方式は λ を動かさず、閾値は shots で決まる](Iterative-QPE-and-TVD-Floor) | feed-forward の反復 QPE を標準 QPE と並べた結果（λ は動かない）、TVD の標本床と λ 推定量、SDK の feed-forward シミュレーションがノイズを落とす件、issue #7 の決定 |
 | [デバイス比較 — なぜ 3 機で回すのか](Device-Comparison) | IQM Garnet / IQM Emerald / AQT IBEX Q1 の差分、各機を回す意義、比較設計、月あたりのコスト構成 |
 | [実行フローと費用ガードレール](Execution-Workflow-and-Cost-Guardrails) | ローカル参照回路の教育用可視化、LocalEmulator、SV1 / DM1のインフラ依存、Spending Limitの設計 |
+| [Amazon Braket で Shor を動かした先行事例](Amazon-Braket-Shor-Prior-Art) | 公式 simulator、IonQ / Rigetti QPU、compiled / encoded 回路、査読論文を分類し、公開情報から確認できる到達点と限界を整理 |
 
 ## リポジトリ側のドキュメント
 

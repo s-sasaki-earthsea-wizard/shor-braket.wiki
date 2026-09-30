@@ -142,12 +142,15 @@ Born 則で 1 回 1 回の測定結果が確率的に出るところで、有限
   bit-flip と 1q depolarizing を手で挿した。「手で足す」はエミュレータ自身のレシピを飛ばされた演算子に適用したもので、
   勝手に決めた数字は無い
 - **feed-forward 回路の shot 毎シミュレーションはノイズを落とす。** `braket_dm` 直接でも `LocalEmulator.run` でも、
-  1 qubit depolarizing と測定後の bit-flip が無視され、λ が「読み出し誤りだけ」の値（Emerald 0.93、厳密 0.78）に
+  最初の中間測定より後のノイズが種類を問わず無視され、λ が「読み出し誤りだけ」の値（Emerald 0.93、厳密 0.78）に
   張り付く。最小再現は [issue #14](https://github.com/s-sasaki-earthsea-wizard/shor-braket/issues/14)。
+  （2026-09-30 訂正: 初版の「1 qubit depolarizing はどこでも落ちる」はビット列の読み違いで、中間測定より前のノイズは効く）
   数字は deferred measurement 変換（`measure_ff` → 補助 qubit への CNOT、`cc_prx` → 補助 qubit を制御とする
   2 qubit ユニタリ）で通常の回路に書き換えて厳密計算した。SDK 経路の実行は診断として記録だけ残す
-- **`braket_dm` の large カーネルは制御 qubit が末尾軸の制御付き 1 qubit ゲートで落ちる**
-  （[issue #15](https://github.com/s-sasaki-earthsea-wizard/shor-braket/issues/15)）。2 qubit ユニタリで回避
+- **制御修飾子の制御が先頭以外の軸にあると、小さな回路ではゲートが黙って消え、大きな回路では例外で落ちる**
+  （`braket_sv` / `braket_dm` とも、[issue #15](https://github.com/s-sasaki-earthsea-wizard/shor-braket/issues/15)）。
+  2 qubit ユニタリで回避。2026-09-30 に範囲を訂正した（初版は「`braket_dm` の large カーネルで末尾軸の制御が例外」）。
+  このリポジトリは制御修飾子を使っていないので、過去の結果に影響は無い
 - 実機は中間測定の結果を返さない。制御元は 1 qubit、同一 qubit グループ内、verbatim 必須
 
 これらは issue #8（validated レコードと投入ゲート）に効く。feed-forward 回路については `LocalEmulator.validate` は
@@ -164,7 +167,7 @@ Born 則で 1 回 1 回の測定結果が確率的に出るところで、有限
 | 3 | 合格線 | λ ≥ 0.5 で合格。標本のサポート質量由来 λ > 3 × 標準誤差で「信号あり」を別に記録。位数復元率は使わない |
 | 4 | ノイズ無しシミュレータ | 厳密 TVD < 10⁻⁹ かつ 標本 TVD ≤ 1.5 × 標本床。両方を記録 |
 | 5 | DM1 | 必須にしない |
-| 6 | SDK のバグ | まずリポジトリの issue #14 / #15 に記録。upstream 報告は本題の実験の後 |
+| 6 | SDK のバグ | まずリポジトリの issue #14 / #15 に記録。upstream 報告は本題の実験の後（2026-09-30: #15 は修正 PR、#14 は issue で報告する） |
 
 現状をこの基準に当てると、Emerald constant（λ 0.70〜0.73）は合格、Garnet constant（0.53〜0.54）はぎりぎり合格、
 IBEX Q1 constant（0.39）と repeated 全部は不合格。
